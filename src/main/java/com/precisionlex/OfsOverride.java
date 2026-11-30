@@ -1,12 +1,14 @@
 package com.precisionlex;
 
 /**
- * Represents one entry of the override list in a status 4 transaction response.
- * <p>
- * Read from a positional string: an opening curly bracket, then ID, MESSAGE, WARNING_ANSWER_CHOICE, TYPE and CODE,
- * each followed by a closing curly bracket. Entries are returned as sent; the variable parts of an override come
- * back as entries too, with an empty code.
- * </p>
+ * Represents one entry in the override list in a status {@code 4} OFS transaction response header.
+ *
+ * <p>Each entry starts with an opening brace (<code>&#123;</code>). Its fields appear in order as the override ID,
+ * message text, warning answer choice, type, and code, separated by closing braces (<code>&#125;</code>).
+ * The code is represented as text, for example {@code O-11541}. Transact can also return the variable
+ * values of an override message as separate entries with an empty code.</p>
+ *
+ * @see OfsTransactionResponse#getOverrides()
  */
 public class OfsOverride {
 

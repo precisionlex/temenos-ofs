@@ -174,7 +174,12 @@ public class OfsObjectMapper {
      * the field values in the format {@code FIELD_NAME:MULTI_INDEX:SUB_INDEX="VALUE"}.
      * </p>
      * <p>
-     * When the status is 4 the error code is also split into override entries, see {@link OfsOverride}.
+     * When the {@code OFS.SOURCE} record includes the {@code OFS.OVERRIDE} attribute and a request
+     * encounters overrides or warnings that require explicit acceptance, Temenos Transact returns status
+     * {@code 4} and includes the override entries in the OFS response header (see {@link OfsOverride}).
+     * The requested record changes are withheld pending acceptance - overrides are rejected without creating
+     * IHLD record in $NAU table. To proceed, resubmit the original OFS request with the acceptance information
+     * for the returned overrides or warnings in the request header.
      * </p>
      *
      * @param ofsResponseString the OFS-formatted response string to deserialize
