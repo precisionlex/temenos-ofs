@@ -173,6 +173,9 @@ public class OfsObjectMapper {
      * where the header contains the response metadata and the optional fields section contains
      * the field values in the format {@code FIELD_NAME:MULTI_INDEX:SUB_INDEX="VALUE"}.
      * </p>
+     * <p>
+     * When the status is 4 the error code is also split into override entries, see {@link OfsOverride}.
+     * </p>
      *
      * @param ofsResponseString the OFS-formatted response string to deserialize
      * @return the deserialized OfsTransactionResponse object
@@ -219,7 +222,25 @@ public class OfsObjectMapper {
 
         if (headerParts.length > 3) {
             response.setErrorCode(headerParts[3].trim());
+            if (response.isOverride()) {
+                response.setOverrides(parseOverrides(response.getErrorCode()));
+            }
         }
+    }
+
+    private List<OfsOverride> parseOverrides(String errorText) {
+        List<OfsOverride> overrides = new ArrayList<>();
+        String[] entries = errorText.split("\\{");
+
+        for (int i = 1; i < entries.length; i++) {
+            String[] parts = entries[i].split("}", -1);
+            overrides.add(new OfsOverride(part(parts, 0), part(parts, 1), part(parts, 2), part(parts, 3), part(parts, 4)));
+        }
+        return overrides;
+    }
+
+    private String part(String[] parts, int index) {
+        return index < parts.length ? parts[index].trim() : "";
     }
 
     private void parseTransactionResponseFields(String data, OfsTransactionResponse response) {

@@ -1,5 +1,6 @@
 package com.precisionlex;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,8 +18,11 @@ public class OfsTransactionResponse {
 
     private Map<String, List<OfsField>> fields;
 
+    private List<OfsOverride> overrides;
+
     public OfsTransactionResponse() {
         this.fields = new LinkedHashMap<>();
+        this.overrides = new ArrayList<>();
     }
 
     public String getRecordId() {
@@ -59,6 +63,18 @@ public class OfsTransactionResponse {
 
     public void setFields(Map<String, List<OfsField>> fields) {
         this.fields = fields;
+    }
+
+    public List<OfsOverride> getOverrides() {
+        return overrides;
+    }
+
+    public void setOverrides(List<OfsOverride> overrides) {
+        this.overrides = overrides;
+    }
+
+    public boolean isOverride() {
+        return "4".equals(status);
     }
 
     public boolean isSuccess() {
