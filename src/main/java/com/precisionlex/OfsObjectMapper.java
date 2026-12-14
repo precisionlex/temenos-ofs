@@ -489,7 +489,7 @@ public class OfsObjectMapper {
             }
         }
 
-        if (!current.isEmpty()) {
+        if (current.length() > 0) {
             rows.add(current.toString());
         }
 
@@ -524,7 +524,7 @@ public class OfsObjectMapper {
                 }
             }
 
-            if (!current.isEmpty()) {
+            if (current.length() > 0) {
                 values.add(current.toString());
             }
         }

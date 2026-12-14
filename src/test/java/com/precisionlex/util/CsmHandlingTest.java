@@ -5,6 +5,7 @@ import com.precisionlex.OfsCsmResponse;
 import com.precisionlex.OfsObjectMapper;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -21,7 +22,7 @@ class CsmHandlingTest {
         request.setUserId("SUSER1");
         request.setPassword("123456");
         request.setCompany("US0010001");
-        request.setExtendedUserInformation(List.of("", "", "", ""));
+        request.setExtendedUserInformation(Arrays.asList("", "", "", ""));
         request.setProcessingRule("POSTINGRULE01");
         request.addEntry("1001,AA09357JSPG5,2000,USD,D,TRANSREF,403,,,RequestSourceDet,,,LocalTest,TransNarration,");
         request.addEntry("1003,AA09357B5863,100,USD,D,TRANSREF,51,,,RequestSourceDet,,,LocalTest,TransNarration,");
@@ -74,12 +75,12 @@ class CsmHandlingTest {
         assertEquals(1, response.getSuccessfulEntriesCount());
         assertEquals(2, response.getSuspendedEntriesCount());
         assertEquals(1, response.getFailedEntriesCount());
-        assertEquals(List.of("ACSPLIT5-02-05-2020731144936702-2"), response.getSuccessfulEntries());
-        assertEquals(List.of(
+        assertEquals(Arrays.asList("ACSPLIT5-02-05-2020731144936702-2"), response.getSuccessfulEntries());
+        assertEquals(Arrays.asList(
                 "ACSPLIT5-02-05-2020731144936712-1_Insufficientfunds",
                 "ACSPLIT5-02-05-2020981394764904-3_Insufficientfunds"
         ), response.getSuspendedEntries());
-        assertEquals(List.of(
+        assertEquals(Arrays.asList(
                 "ACSPLIT5-02-05-2020731144936714-4_Restriction on Account"
         ), response.getFailedEntries());
         assertFalse(response.isSuccess());
