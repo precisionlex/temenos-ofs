@@ -7,6 +7,7 @@ import com.precisionlex.enums.RequestType;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public class OfsTransactionRequest {
 
@@ -162,7 +163,7 @@ public class OfsTransactionRequest {
     }
 
     public void setField(String key, OfsField field) {
-        this.fields.put(key, Collections.singletonList(field));
+        this.fields.put(key, Collections.singletonList(Objects.requireNonNull(field, "field")));
     }
 
     public void setField(String key, String singleValue) {
