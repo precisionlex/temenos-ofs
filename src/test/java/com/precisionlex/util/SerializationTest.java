@@ -1,5 +1,6 @@
 package com.precisionlex.util;
 
+import com.precisionlex.OfsField;
 import com.precisionlex.OfsObjectMapper;
 import com.precisionlex.OfsTransactionRequest;
 import com.precisionlex.OfsTransactionResponse;
@@ -10,6 +11,14 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SerializationTest {
+
+    @Test
+    void setFieldRejectsNullOfsFieldImmediately() {
+        OfsTransactionRequest request = new OfsTransactionRequest();
+        NullPointerException error = assertThrows(NullPointerException.class,
+                () -> request.setField("DEBIT.AMOUNT", (OfsField) null));
+        assertEquals("field", error.getMessage());
+    }
 
     @Test
     void testTransactionSerialization() {

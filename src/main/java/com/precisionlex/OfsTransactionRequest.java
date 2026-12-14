@@ -4,8 +4,10 @@ import com.precisionlex.enums.Function;
 import com.precisionlex.enums.ProcessingFlag;
 import com.precisionlex.enums.RequestType;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public class OfsTransactionRequest {
 
@@ -161,17 +163,17 @@ public class OfsTransactionRequest {
     }
 
     public void setField(String key, OfsField field) {
-        this.fields.put(key, List.of(field));
+        this.fields.put(key, Collections.singletonList(Objects.requireNonNull(field, "field")));
     }
 
     public void setField(String key, String singleValue) {
         OfsField field = new OfsField(singleValue);
-        this.fields.put(key, List.of(field));
+        this.fields.put(key, Collections.singletonList(field));
     }
 
     public void setField(String key, List<String> multiValues) {
         OfsField field = new OfsField(multiValues);
-        this.fields.put(key, List.of(field));
+        this.fields.put(key, Collections.singletonList(field));
     }
 
     public boolean isReplace() {

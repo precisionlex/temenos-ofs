@@ -7,7 +7,7 @@
 
     <groupId>com.precisionlex</groupId>
     <artifactId>temenos-ofs</artifactId>
-    <version>1.0.5</version>
+    <version>1.0.6</version>
     <packaging>jar</packaging>
 
     <name>Temenos OFS</name>
@@ -15,8 +15,7 @@
     <url>https://github.com/precisionlex/temenos-ofs</url>
 
     <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.release>8</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -149,6 +148,13 @@
                     <doclint>none</doclint>
                     <quiet>true</quiet>
                 </configuration>
+            </plugin>
+
+            <!-- 5) Attach Java 8 compiler configuration -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
             </plugin>
 
         </plugins>
